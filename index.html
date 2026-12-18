@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perbandingan Trigonometri Segitiga Siku-Siku</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--tx:#1b2433;--mu:#5b667a;--bd:#d9e0ec;--de:#2161be;--sa:#1e8c50;--mi:#dc7814;--th:#c83232;--ac:#2161be}
+@media(prefers-color-scheme:dark){:root{--bg:#111622;--card:#1a2130;--tx:#e6ebf5;--mu:#97a3b8;--bd:#2c3649;--de:#6aa2f0;--sa:#4cc886;--mi:#f2a04a;--th:#f07a7a;--ac:#6aa2f0}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:22px 20px 8px;max-width:1000px;margin:auto}
+h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;color:var(--mu)}
+nav{display:flex;gap:6px;max-width:1000px;margin:12px auto 0;padding:0 20px;flex-wrap:wrap}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.95rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1000px;margin:12px auto 40px;padding:0 20px}
+section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
+section.on{display:block}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.col{flex:1 1 300px;min-width:0}
+svg{width:100%;height:auto;background:var(--bg);border-radius:10px;border:1px solid var(--bd)}
+.de{color:var(--de)}.sa{color:var(--sa)}.mi{color:var(--mi)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--bd);padding:9px;text-align:center}
+th{background:var(--bg)}
+td.k{text-align:left;font-weight:600}
+input[type=range]{width:100%}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:1rem;margin:4px 0 10px}
+button.p{background:var(--ac);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:1rem}
+.q button{margin:2px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:6px;padding:5px 11px;cursor:pointer}
+.err{color:var(--th);font-weight:600}
+.mu{color:var(--mu);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Perbandingan Trigonometri Segitiga Siku-Siku</h1>
+<p>Rumus dasar sin, cos, tan dan nilai pasti pada sudut istimewa</p>
+</header>
+<nav id="nav">
+<button class="on" data-t="t1">Rumus Dasar</button>
+<button data-t="t2">Sudut Istimewa</button>
+<button data-t="t3">Kalkulator</button>
+</nav>
+<main>
+
+<section id="t1" class="on">
+<div class="row">
+<div class="col">
+<svg id="s1" viewBox="0 0 460 320"></svg>
+<p><b>θ = <span id="tv">30</span>°</b></p>
+<input type="range" id="sl" min="0" max="90" value="30">
+<div class="q" id="qk"></div>
+</div>
+<div class="col">
+<p><span class="de"><b>depan</b></span>: sisi di hadapan θ<br>
+<span class="sa"><b>samping</b></span>: sisi yang menempel θ (bukan miring)<br>
+<span class="mi"><b>miring</b></span>: sisi terpanjang, di hadapan sudut siku-siku</p>
+<table>
+<tr><th>Fungsi</th><th>Rumus</th><th>Nilai</th></tr>
+<tr><td class="k">sin θ</td><td>depan / miring</td><td id="v-sin"></td></tr>
+<tr><td class="k">cos θ</td><td>samping / miring</td><td id="v-cos"></td></tr>
+<tr><td class="k">tan θ</td><td>depan / samping</td><td id="v-tan"></td></tr>
+<tr><td class="k">cosec θ</td><td>miring / depan</td><td id="v-csc"></td></tr>
+<tr><td class="k">sec θ</td><td>miring / samping</td><td id="v-sec"></td></tr>
+<tr><td class="k">cotan θ</td><td>samping / depan</td><td id="v-cot"></td></tr>
+</table>
+<p class="mu">Mnemonik: SIN-DE-MI, COS-SA-MI, TAN-DE-SA. Sisi miring digambar tetap (=1), sehingga panjang depan = sin θ dan samping = cos θ.</p>
+</div>
+</div>
+</section>
+
+<section id="t2">
+<h3 style="margin-top:0">Nilai pasti sudut istimewa</h3>
+<label><input type="checkbox" id="dec" style="width:auto;margin:0 6px 0 0"> Tampilkan nilai desimal</label>
+<table id="tb"></table>
+<div class="row">
+<div class="col"><b>Segitiga 30° – 60° – 90°</b> (sisi 1 : √3 : 2)<svg id="s2" viewBox="0 0 460 320"></svg></div>
+<div class="col"><b>Segitiga 45° – 45° – 90°</b> (sisi 1 : 1 : √2)<svg id="s3" viewBox="0 0 460 320"></svg></div>
+</div>
+<p class="mu">Contoh: sin 30° = depan/miring = 1/2; tan 60° = √3/1 = √3. Pola sin 0°, 30°, 45°, 60°, 90° = ½√0, ½√1, ½√2, ½√3, ½√4; cos memakai urutan terbalik.</p>
+</section>
+
+<section id="t3">
+<div class="row">
+<div class="col">
+<label>Yang diketahui</label>
+<select id="md">
+<option>Sisi depan &amp; samping</option>
+<option>Sisi depan &amp; miring</option>
+<option>Sisi samping &amp; miring</option>
+<option>Sudut θ &amp; sisi miring</option>
+<option>Sudut θ &amp; sisi depan</option>
+<option>Sudut θ &amp; sisi samping</option>
+</select>
+<label id="l1">Depan</label><input id="a" type="text" inputmode="decimal" value="3">
+<label id="l2">Samping</label><input id="b" type="text" inputmode="decimal" value="4">
+<button class="p" id="go">Hitung</button>
+<div id="out" style="margin-top:14px"></div>
+</div>
+<div class="col"><svg id="s4" viewBox="0 0 460 320"></svg></div>
+</div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const f=(v,d=4)=>v.toFixed(d).replace('.',',');
+const rd=d=>d*Math.PI/180;
+const NS='http://www.w3.org/2000/svg';
+
+function tri(svg,de,sa,mi,th,lb){
+  const W=460,H=320,pad=80;
+  const k=Math.min((W-2*pad)/sa,(H-2*pad)/de,300/mi);
+  const dx=sa*k,dy=de*k,ox=(W-dx)/2-45,oy=(H+dy)/2;
+  const ax=ox,ay=oy,bx=ox+dx,by=oy,cx=bx,cy=oy-dy,r=32;
+  const ex=ax+r*Math.cos(rd(th)),ey=ay-r*Math.sin(rd(th));
+  const t=(x,y,s,c,a='middle')=>`<text x="${x}" y="${y}" fill="var(--${c})" text-anchor="${a}" font-size="15" font-weight="700">${s}</text>`;
+  svg.innerHTML=
+   `<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="var(--de)" fill-opacity=".1"/>`+
+   `<line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="var(--mi)" stroke-width="3.5"/>`+
+   `<line x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" stroke="var(--de)" stroke-width="3.5"/>`+
+   `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--sa)" stroke-width="3.5"/>`+
+   `<path d="M${bx-14},${by} v-14 h14" fill="none" stroke="var(--mu)" stroke-width="1.5"/>`+
+   `<path d="M${ax+r},${ay} A${r},${r} 0 0 0 ${ex},${ey}" fill="none" stroke="var(--th)" stroke-width="2"/>`+
+   t(ax+r+16,ay-6,lb.th,'th','start')+
+   t(bx+10,(by+cy)/2,lb.de,'de','start')+
+   t((ax+bx)/2,ay+24,lb.sa,'sa')+
+   t((ax+cx)/2-14,(ay+cy)/2-10,lb.mi,'mi','end');
+}
+
+/* Tab */
+$('nav').onclick=e=>{
+  const t=e.target.dataset.t; if(!t)return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+};
+
+/* Tab 1 */
+function upd(){
+  const t=+$('sl').value, s=Math.sin(rd(t)), c=Math.cos(rd(t));
+  $('tv').textContent=t;
+  const nd='tak terdefinisi';
+  $('v-sin').textContent=f(s); $('v-cos').textContent=f(c);
+  $('v-tan').textContent=t==90?nd:f(s/c);
+  $('v-csc').textContent=t==0?nd:f(1/s);
+  $('v-sec').textContent=t==90?nd:f(1/c);
+  $('v-cot').textContent=t==0?nd:f(c/s);
+  tri($('s1'),Math.max(s,.001),Math.max(c,.001),1,t,{de:'depan = '+f(s,3),sa:'samping = '+f(c,3),mi:'miring = 1',th:'θ'});
+}
+$('sl').oninput=upd;
+[0,30,45,60,90].forEach(a=>{const b=document.createElement('button');b.textContent=a+'°';b.onclick=()=>{$('sl').value=a;upd()};$('qk').appendChild(b)});
+upd();
+
+/* Tab 2 */
+const EX=[['0°','0','1','0',0],['30°','1/2','1/2 √3','1/3 √3',30],['45°','1/2 √2','1/2 √2','1',45],['60°','1/2 √3','1/2','√3',60],['90°','1','0','tak terdefinisi',90]];
+function tabel(){
+  const d=$('dec').checked;
+  $('tb').innerHTML='<tr><th>Sudut</th><th>sin</th><th>cos</th><th>tan</th></tr>'+EX.map(r=>{
+    const a=r[4];
+    return d?`<tr><td class="k">${r[0]}</td><td>${f(Math.sin(rd(a)))}</td><td>${f(Math.cos(rd(a)))}</td><td>${a==90?r[3]:f(Math.tan(rd(a)))}</td></tr>`
+            :`<tr><td class="k">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
+}
+$('dec').onchange=tabel; tabel();
+tri($('s2'),1,Math.sqrt(3),2,30,{de:'1',sa:'√3',mi:'2',th:'30°'});
+tri($('s3'),1,1,Math.SQRT2,45,{de:'1',sa:'1',mi:'√2',th:'45°'});
+
+/* Tab 3 */
+const LB=[['Depan','Samping'],['Depan','Miring'],['Samping','Miring'],['Sudut θ (°)','Miring'],['Sudut θ (°)','Depan'],['Sudut θ (°)','Samping']];
+function lab(){const m=$('md').selectedIndex;$('l1').textContent=LB[m][0];$('l2').textContent=LB[m][1]}
+$('md').onchange=()=>{lab();$('out').innerHTML=''};
+function hitung(){
+  const m=$('md').selectedIndex,o=$('out');
+  const a=parseFloat($('a').value.replace(',','.')),b=parseFloat($('b').value.replace(',','.'));
+  const er=s=>{o.innerHTML='<span class="err">'+s+'</span>'};
+  if(isNaN(a)||isNaN(b))return er('Input tidak valid. Isi dengan angka.');
+  if(a<=0||b<=0)return er('Nilai harus positif.');
+  let de,sa,mi,th;
+  if(m>=3&&a>=90)return er('Sudut harus di antara 0° dan 90°.');
+  if((m==1||m==2)&&b<=a)return er('Sisi miring harus lebih panjang dari sisi lainnya.');
+  if(m==0){de=a;sa=b;mi=Math.hypot(a,b);th=Math.atan2(de,sa)*180/Math.PI}
+  else if(m==1){de=a;mi=b;sa=Math.sqrt(mi*mi-de*de);th=Math.asin(de/mi)*180/Math.PI}
+  else if(m==2){sa=a;mi=b;de=Math.sqrt(mi*mi-sa*sa);th=Math.acos(sa/mi)*180/Math.PI}
+  else if(m==3){th=a;mi=b;de=mi*Math.sin(rd(th));sa=mi*Math.cos(rd(th))}
+  else if(m==4){th=a;de=b;mi=de/Math.sin(rd(th));sa=de/Math.tan(rd(th))}
+  else{th=a;sa=b;mi=sa/Math.cos(rd(th));de=sa*Math.tan(rd(th))}
+  o.innerHTML=`<table>
+  <tr><td class="k de">Depan</td><td>${f(de)}</td></tr>
+  <tr><td class="k sa">Samping</td><td>${f(sa)}</td></tr>
+  <tr><td class="k mi">Miring</td><td>${f(mi)}</td></tr>
+  <tr><td class="k">Sudut θ</td><td>${f(th)}°</td></tr>
+  <tr><td class="k">Sudut lain</td><td>${f(90-th)}°</td></tr>
+  <tr><td class="k">sin θ</td><td>${f(de/mi)}</td></tr>
+  <tr><td class="k">cos θ</td><td>${f(sa/mi)}</td></tr>
+  <tr><td class="k">tan θ</td><td>${f(de/sa)}</td></tr></table>
+  <p class="mu">Cek: sin²θ + cos²θ = ${f((de/mi)**2+(sa/mi)**2)}</p>`;
+  tri($('s4'),de,sa,mi,th,{de:f(de,2),sa:f(sa,2),mi:f(mi,2),th:f(th,1)+'°'});
+}
+$('go').onclick=hitung; lab(); hitung();
+</script>
+</body>
+</html>
